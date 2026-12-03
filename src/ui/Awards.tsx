@@ -4,8 +4,8 @@ import type { Achievement } from '../vendor/play';
 
 let awardId = 0;
 
-/** Announces achievements unlocked on prestidge.dev, under the HUD. */
-export function Awards() {
+/** Announces achievements unlocked on prestidge.dev, under the HUD, or beside the end card so it stays readable. */
+export function Awards({ aside = false }: { aside?: boolean }) {
   const [awards, setAwards] = useState<(Achievement & { id: number })[]>([]);
   useEffect(
     () =>
@@ -18,7 +18,7 @@ export function Awards() {
   );
   if (!awards.length) return null;
   return (
-    <div className="awards">
+    <div className={aside ? 'awards awards-aside' : 'awards'}>
       {awards.map((a) => (
         <div key={a.id} className="award">
           <div className="award-small">🏆 ACHIEVEMENT UNLOCKED</div>

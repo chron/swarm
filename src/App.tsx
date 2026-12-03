@@ -172,7 +172,7 @@ function Board() {
       <Inspector id={selected} />
       <Tip />
       <Toasts extra={toasts} />
-      <Awards />
+      <Awards aside={ended} />
       <DebtVignette />
       <HintLayer />
       {treeOpen && <SkillTree onClose={() => setTreeOpen(false)} />}

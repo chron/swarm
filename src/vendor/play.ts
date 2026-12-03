@@ -212,7 +212,9 @@ export function createPlay(options: PlayOptions): Play {
   function send(path: string, body: Record<string, unknown>): void {
     if (!endpoint) return;
     const item: Queued = { path, body: { ...body, game: options.game, at: Date.now() } };
-    void serial(() => post(item)).then((result) => {
+    // A hidden page may be closing, so its writes can't wait behind others. Its player cookie is set by then.
+    const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+    void (hidden ? post(item) : serial(() => post(item))).then((result) => {
       if (result === 'retry') writeQueue([...readQueue(), item]);
       else if (result === 'ok' && readQueue().length) void serial(flush);
     });
