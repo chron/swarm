@@ -21,6 +21,8 @@ import { SkillTree } from './ui/SkillTree';
 import { EndScreen } from './ui/EndScreen';
 import { DebtVignette, PauseScreen, TitleScreen } from './ui/Screens';
 import { HintLayer } from './ui/Hints';
+import { Awards } from './ui/Awards';
+import { beginRun } from './play';
 
 const nodeTypes = { game: GameNode };
 const edgeTypes = { packet: PacketEdge, mod: ModEdge };
@@ -170,6 +172,7 @@ function Board() {
       <Inspector id={selected} />
       <Tip />
       <Toasts extra={toasts} />
+      <Awards />
       <DebtVignette />
       <HintLayer />
       {treeOpen && <SkillTree onClose={() => setTreeOpen(false)} />}
@@ -185,6 +188,7 @@ function Board() {
       {onTitle && (
         <TitleScreen
           onStart={() => {
+            beginRun();
             setOnTitle(false);
             setTimeout(() => rf.fitView({ padding: 0.3, maxZoom: 1, duration: 300 }), 50);
           }}

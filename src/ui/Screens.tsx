@@ -1,6 +1,8 @@
 import { ERAS, game } from '../game/engine';
 import { duration, fmt } from '../game/format';
 import { Sprite, spriteFrame } from '../sprites/Sprite';
+import { useEffect, useState } from 'react';
+import { loadAccount, restart } from '../play';
 import { useTick } from './hooks';
 
 const PARADE = ['you', 'junior', 'tenx', 'chatbot', 'agent', 'cloud', 'swarm'];
@@ -34,7 +36,7 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
           className={`btn big ${hasSave ? 'ghost' : ''}`}
           onClick={() => {
             if (hasSave && !confirm('Start a new game? This wipes your current save.')) return;
-            if (hasSave) game.reset();
+            if (hasSave) restart();
             onStart();
           }}
         >
@@ -42,7 +44,25 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
         </button>
       </div>
       <div className="title-foot">Mash any key to type · Esc to pause · about 15 minutes to ship a billion lines</div>
+      <Account />
     </div>
+  );
+}
+
+function Account() {
+  const [account, setAccount] = useState<Awaited<ReturnType<typeof loadAccount>>>(null);
+  useEffect(() => {
+    let live = true;
+    void loadAccount().then((a) => live && setAccount(a));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!account) return null;
+  return (
+    <a className="title-account" href={account.href}>
+      {account.text}
+    </a>
   );
 }
 
@@ -74,7 +94,7 @@ export function PauseScreen({ onResume, onTitle }: { onResume: () => void; onTit
             className="btn ghost"
             onClick={() => {
               if (!confirm('Wipe your save and start over?')) return;
-              game.reset();
+              restart();
               onResume();
             }}
           >

@@ -2,6 +2,7 @@ import { game, type FinalStats } from '../game/engine';
 import { ENDINGS, ENDING_NAMES } from '../game/flavor';
 import { duration, fmt } from '../game/format';
 import { Sprite } from '../sprites/Sprite';
+import { restart } from '../play';
 
 const FIRE = { g: '#ef4444', a: '#f97316', b: '#ef4444', R: '#7f1d1d' };
 const YOU_SPRITES = ['you', 'you_lead', 'you_staff', 'you_dist'];
@@ -55,7 +56,7 @@ export function EndScreen({ onContinue }: { onContinue: () => void }) {
           <button
             className="btn ghost"
             onClick={() => {
-              game.reset();
+              restart();
               onContinue();
             }}
           >

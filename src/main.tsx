@@ -3,8 +3,10 @@ import '@xyflow/react/dist/style.css';
 import './styles.css';
 import App from './App';
 import { game } from './game/engine';
+import { initPlay } from './play';
 
 game.load();
+initPlay();
 const speed = Number(new URLSearchParams(location.search).get('speed'));
 if (speed > 0) game.timeScale = speed;
 

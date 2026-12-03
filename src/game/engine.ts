@@ -82,6 +82,7 @@ export interface State {
   focus: number; // 0..1, charged by mashing once You are promoted
   nextId: number;
   flags: Record<string, boolean>;
+  runId: string | null; // the prestidge.dev play run this save reports to
 }
 
 export type Ending = 'yolo' | 'firefighter' | 'rigor' | 'balanced';
@@ -165,6 +166,7 @@ function freshState(): State {
     focus: 0,
     nextId: 1,
     flags: {},
+    runId: null,
   };
 }
 
